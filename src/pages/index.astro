@@ -1,0 +1,319 @@
+---
+import Layout from "../layouts/Layout.astro";
+import { getWordOfTheDay, getDifficulty } from "../lib/wordmeta";
+import { getWordEntry } from "../lib/dictionary";
+import AdSlot from "../components/AdSlot.astro";
+
+// Static homepage. The unscrambler runs in the browser via
+// /src/scripts/unscramble-client.ts, which fetches /data/words.json.
+export const prerender = true;
+
+// Word of the day uses build-time data; it'll change when the site is rebuilt.
+// For a rolling daily word we'll add an automated rebuild later (or compute
+// in JS using the client wordlist).
+const wotd = getWordOfTheDay();
+const wotdEntry = await getWordEntry(wotd.word);
+const wotdDifficulty = getDifficulty(wotd.word);
+const wotdDef = wotdEntry?.senses[0]?.definitions[0] ?? null;
+
+const title = "WordCoach — Unscramble words for learning";
+const description =
+  "Educational word unscrambler with definitions, difficulty levels, syllable breakdowns, and examples — built for ESL learners, teachers, and students.";
+---
+
+<Layout title={title} description={description}>
+  <section class="hero">
+    <h1>Unscramble words.</h1>
+    <p class="lede" id="empty-lede">
+      Type your letters. See every word you can make — with definitions.
+    </p>
+
+    <form class="search" action="/" method="get" autocomplete="off">
+      <input
+        type="text"
+        name="letters"
+        placeholder="e.g. EATING"
+        autocapitalize="characters"
+        spellcheck="false"
+        maxlength="15"
+        autofocus
+        aria-label="Letters to unscramble"
+      />
+      <button type="submit" aria-label="Unscramble">→</button>
+    </form>
+    <p class="hint" id="search-status" data-status="info">2–15 letters</p>
+  </section>
+
+  <div id="results" aria-live="polite"></div>
+
+  <AdSlot slot="home-results" reserve="responsive" />
+
+  <div id="empty-state">
+    <section class="wotd">
+      <p class="section-label">Word of the day</p>
+      <a class="wotd-card" href={`/word/${wotd.word}`}>
+        <h2>{wotd.word.toUpperCase()}</h2>
+        <span class={`badge cefr cefr-${wotdDifficulty.level.toLowerCase()}`}>
+          {wotdDifficulty.level} · {wotdDifficulty.label}
+        </span>
+        {wotdDef && <p class="wotd-def">{wotdDef}</p>}
+        <span class="wotd-cta">See full entry →</span>
+      </a>
+    </section>
+
+    <section class="examples">
+      <p class="hint">Or unscramble one of these:</p>
+      <div class="example-pills">
+        <a href="/?letters=eating">EATING</a>
+        <a href="/?letters=listen">LISTEN</a>
+        <a href="/?letters=garden">GARDEN</a>
+        <a href="/?letters=teacher">TEACHER</a>
+      </div>
+    </section>
+
+    <section class="coming-soon">
+      <p class="section-label">Coming soon</p>
+      <ul class="soon-list">
+        <li>✨ Anagram finder — find every rearrangement of a single word</li>
+        <li>📚 Vocabulary builder — daily words for ESL learners</li>
+        <li>🎯 Crossword helper — fill in patterns like C_T or _MAGIN_</li>
+        <li>📖 Teaching guides — ready-to-print word puzzles for the classroom</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    import "../scripts/unscramble-client";
+  </script>
+</Layout>
+
+<style>
+  .hero { margin-bottom: 28px; }
+  h1 { font-size: 28px; margin-bottom: 8px; }
+  .lede {
+    color: var(--text-muted);
+    font-size: 16px;
+    margin: 0 0 20px;
+    max-width: 50ch;
+  }
+
+  form.search {
+    display: flex;
+    gap: 0;
+    margin: 12px 0 6px;
+    max-width: 480px;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    background: var(--surface);
+    overflow: hidden;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+  form.search:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 4px var(--accent-soft);
+  }
+  form.search input {
+    flex: 1;
+    font-size: 18px;
+    padding: 14px 16px;
+    border: none;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    font-family: inherit;
+    background: transparent;
+    color: var(--text);
+    min-width: 0;
+  }
+  form.search input:focus { outline: none; }
+  form.search button {
+    background: var(--accent);
+    color: white;
+    border: none;
+    width: 56px;
+    flex-shrink: 0;
+    font-size: 22px;
+    font-weight: 600;
+    cursor: pointer;
+    font-family: inherit;
+    transition: background 0.15s;
+    line-height: 1;
+  }
+  form.search button:hover { background: #1f57d4; }
+  .hint {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin: 4px 0 0;
+  }
+  .hint[data-status="error"] { color: var(--bad, #c0392b); }
+
+  /* Results — styles match what the client script renders. */
+  :global(.summary) {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 20px 0 12px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 10px;
+  }
+  :global(.summary strong) { color: var(--text); font-size: 15px; }
+  :global(.anagram-tag) { color: var(--good); font-weight: 500; }
+
+  :global(details.length-group) { margin: 0; border-bottom: 1px solid var(--border); }
+  :global(details.length-group summary) {
+    list-style: none;
+    cursor: pointer;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    user-select: none;
+  }
+  :global(details.length-group summary::-webkit-details-marker) { display: none; }
+  :global(details.length-group summary::before) {
+    content: "›";
+    color: var(--text-muted);
+    margin-right: 8px;
+    transition: transform 0.15s;
+    display: inline-block;
+  }
+  :global(details.length-group[open] summary::before) { transform: rotate(90deg); }
+  :global(details.length-group .len-label) { flex: 1; font-weight: 600; font-size: 15px; }
+  :global(details.length-group .count) {
+    color: var(--text-muted);
+    font-size: 13px;
+    background: var(--bg);
+    padding: 2px 10px;
+    border-radius: 999px;
+  }
+
+  :global(ul.word-grid) {
+    list-style: none;
+    padding: 0 0 14px;
+    margin: 0;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+    gap: 6px;
+  }
+  :global(ul.word-grid li a) {
+    display: block;
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 14px;
+    text-align: center;
+    border: 1px solid transparent;
+    transition: all 0.1s;
+    text-decoration: none;
+  }
+  :global(ul.word-grid li a:hover) {
+    background: var(--accent-soft);
+    color: var(--accent);
+    text-decoration: none;
+  }
+  :global(ul.word-grid li a.is-anagram) {
+    background: #effaf3;
+    color: var(--good);
+    font-weight: 600;
+  }
+  :global(ul.word-grid li a.is-anagram:hover) { background: #d6f1de; }
+  /* Non-linked tiles for words that don't have their own page yet. */
+  :global(ul.word-grid li .word-tile) {
+    display: block;
+    padding: 8px 12px;
+    background: var(--bg);
+    border-radius: 6px;
+    color: var(--text);
+    font-weight: 500;
+    font-size: 14px;
+    text-align: center;
+    cursor: default;
+  }
+  :global(ul.word-grid li .word-tile.is-anagram) {
+    background: #effaf3;
+    color: var(--good);
+    font-weight: 600;
+  }
+
+  :global(.empty) { color: var(--text-muted); margin: 24px 0; }
+
+  /* Word of the day */
+  .wotd { margin: 28px 0 24px; }
+  .section-label {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin: 0 0 8px;
+  }
+  .wotd-card {
+    display: block;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px 20px;
+    color: var(--text);
+    box-shadow: var(--shadow);
+    transition: all 0.15s;
+  }
+  .wotd-card:hover {
+    text-decoration: none;
+    border-color: var(--accent);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 14px rgba(46, 109, 240, 0.12);
+  }
+  .wotd-card h2 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .wotd-card .badge {
+    display: inline-block;
+    font-size: 11px;
+    padding: 3px 8px;
+    border-radius: 999px;
+    font-weight: 600;
+  }
+  .wotd-card .badge.cefr-a1, .wotd-card .badge.cefr-a2 { background: #e9f8ee; color: #1c7a3f; }
+  .wotd-card .badge.cefr-b1, .wotd-card .badge.cefr-b2 { background: #fff5e0; color: #92611a; }
+  .wotd-card .badge.cefr-c1 { background: #fdebec; color: #a4262c; }
+  .wotd-card .badge.cefr-c2 { background: #f3eafd; color: #5c2db2; }
+  .wotd-def {
+    color: var(--text-muted);
+    margin: 10px 0 6px;
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .wotd-cta { color: var(--accent); font-size: 13px; font-weight: 500; }
+
+  .examples { margin-top: 20px; }
+  .example-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .example-pills a {
+    padding: 6px 14px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-weight: 500;
+    font-size: 14px;
+  }
+  .example-pills a:hover { text-decoration: none; background: #d8e6ff; }
+
+  .coming-soon { margin-top: 32px; }
+  .soon-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: grid;
+    gap: 6px;
+  }
+  .soon-list li {
+    padding: 10px 14px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    color: var(--text-muted);
+    font-size: 14px;
+  }
+</style>

@@ -1,0 +1,244 @@
+---
+import Layout from "../../layouts/Layout.astro";
+import { isWord, scrabbleScore } from "../../lib/unscramble";
+import { getWordEntry } from "../../lib/dictionary";
+import { getDifficulty, splitSyllables, countSyllables } from "../../lib/wordmeta";
+import AdSlot from "../../components/AdSlot.astro";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { dirname, join } from "node:path";
+
+export const prerender = true;
+
+// Pre-render the top ~4,300 most-common words at build time. Static, SEO-ready.
+// Less common words will 404; the homepage unscrambler will only link to
+// words that exist in this list.
+export async function getStaticPaths() {
+  const __dirname = dirname(fileURLToPath(import.meta.url));
+  const commonPath = join(__dirname, "..", "..", "..", "public", "data", "common.json");
+  const list = JSON.parse(readFileSync(commonPath, "utf8")) as Array<{ word: string }>;
+  return list.map(({ word }) => ({ params: { word } }));
+}
+
+const { word: rawWord } = Astro.params;
+const word = String(rawWord ?? "").toLowerCase().replace(/[^a-z]/g, "");
+
+const valid = isWord(word);
+const entry = await getWordEntry(word);
+const score = scrabbleScore(word);
+const difficulty = getDifficulty(word);
+const syllableParts = splitSyllables(word);
+const syllableCount = countSyllables(word);
+
+const title = `${word.toUpperCase()} — definition, syllables, and difficulty · WordCoach`;
+const description = entry.senses[0]?.definitions[0]
+  ? `${word.toUpperCase()} (${difficulty.level}): ${entry.senses[0].definitions[0]}`
+  : `Look up "${word.toUpperCase()}" — definition, syllables, and difficulty for learners.`;
+
+// JSON-LD structured data so Google understands this as a defined term.
+const structuredData = {
+  "@context": "https://schema.org",
+  "@type": "DefinedTerm",
+  name: word.toUpperCase(),
+  description: entry.senses[0]?.definitions[0] || `The word ${word.toUpperCase()}`,
+  inDefinedTermSet: "https://wordcoach.io",
+  termCode: word,
+};
+---
+
+<Layout title={title} description={description}>
+  <nav class="breadcrumbs">
+    <a href="/">Home</a> <span>›</span> <span>{word.toUpperCase()}</span>
+  </nav>
+
+  <section class="word-hero">
+    <h1>{word.toUpperCase()}</h1>
+    <p class="syllable-line" aria-label={`${syllableCount} syllables`}>
+      {syllableParts.map((p, i) => (
+        <Fragment>
+          {i > 0 && <span class="syl-sep">·</span>}
+          <span class="syl">{p.toUpperCase()}</span>
+        </Fragment>
+      ))}
+      <span class="syl-count">{syllableCount} syllable{syllableCount === 1 ? "" : "s"}</span>
+    </p>
+    <div class="badges">
+      <span class={`badge cefr cefr-${difficulty.level.toLowerCase()}`} title={difficulty.caption}>
+        {difficulty.level} · {difficulty.label}
+      </span>
+      <span class="badge length">{word.length} letters</span>
+      <span class="badge score">Scrabble {score}</span>
+      {valid && <span class="badge valid">✓ valid word</span>}
+    </div>
+    <p class="difficulty-caption">{difficulty.caption}</p>
+  </section>
+
+  {entry.senses.length === 0 ? (
+    <section class="card not-found">
+      <h2>No definition found</h2>
+      <p>
+        We couldn't find a definition for <strong>{word.toUpperCase()}</strong> in our dictionary source.
+        It's still {valid ? "a valid word in tournament play" : "not in our word list"}.
+      </p>
+      <p>
+        <a href={`https://en.wiktionary.org/wiki/${word}`} target="_blank" rel="noopener">
+          Look up on Wiktionary →
+        </a>
+      </p>
+    </section>
+  ) : (
+    <section class="senses">
+      {entry.senses.map((sense) => (
+        <article class="sense card">
+          <header>
+            <span class="part-of-speech">{sense.partOfSpeech}</span>
+          </header>
+          <ol class="definitions">
+            {sense.definitions.map((def) => <li>{def}</li>)}
+          </ol>
+          {sense.examples.length > 0 && (
+            <div class="examples">
+              <h4>Examples</h4>
+              <ul>
+                {sense.examples.map((ex) => <li>“{ex}”</li>)}
+              </ul>
+            </div>
+          )}
+          {sense.synonyms && sense.synonyms.length > 0 && (
+            <div class="synonyms">
+              <h4>Similar words</h4>
+              <div class="syn-pills">
+                {sense.synonyms.map((syn) => (
+                  <a href={`/word/${syn}`} class="syn-pill">{syn}</a>
+                ))}
+              </div>
+            </div>
+          )}
+        </article>
+      ))}
+    </section>
+  )}
+
+  <AdSlot slot="word-bottom" reserve="responsive" />
+
+  <section class="card actions">
+    <a href={`/?letters=${word}`}>← Unscramble {word.toUpperCase()}</a>
+  </section>
+
+  <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
+</Layout>
+
+<style>
+  .breadcrumbs {
+    color: var(--text-muted);
+    font-size: 13px;
+    margin-bottom: 8px;
+  }
+  .breadcrumbs a { color: var(--text-muted); }
+  .breadcrumbs span { margin: 0 6px; }
+
+  .word-hero { margin-bottom: 24px; }
+  .word-hero h1 {
+    font-size: 48px;
+    letter-spacing: 0.02em;
+    margin: 8px 0 4px;
+  }
+  .phonetic {
+    color: var(--text-muted);
+    font-size: 18px;
+    font-style: italic;
+    margin: 0 0 12px;
+  }
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
+  .badge {
+    font-size: 12px;
+    padding: 4px 10px;
+    border-radius: 999px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 500;
+  }
+  .badge.cefr { font-weight: 600; }
+  .badge.cefr-a1 { background: #e9f8ee; color: #1c7a3f; border-color: #cce9d6; }
+  .badge.cefr-a2 { background: #e9f8ee; color: #1c7a3f; border-color: #cce9d6; }
+  .badge.cefr-b1 { background: #fff5e0; color: #92611a; border-color: #f1deb3; }
+  .badge.cefr-b2 { background: #fff5e0; color: #92611a; border-color: #f1deb3; }
+  .badge.cefr-c1 { background: #fdebec; color: #a4262c; border-color: #f4ccd0; }
+  .badge.cefr-c2 { background: #f3eafd; color: #5c2db2; border-color: #d9c7ee; }
+  .badge.valid { background: var(--accent-soft); color: var(--accent); border-color: #cee0ff; }
+
+  .syllable-line {
+    margin: 4px 0 8px;
+    font-size: 22px;
+    color: var(--text);
+    letter-spacing: 0.04em;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 2px;
+  }
+  .syl {
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 600;
+  }
+  .syl-sep { color: var(--text-muted); font-weight: 300; padding: 0 2px; }
+  .syl-count {
+    margin-left: 8px;
+    color: var(--text-muted);
+    font-size: 13px;
+    font-weight: 400;
+  }
+  .difficulty-caption {
+    color: var(--text-muted);
+    font-size: 14px;
+    margin: 10px 0 0;
+    font-style: italic;
+    max-width: 60ch;
+  }
+
+  .senses { display: flex; flex-direction: column; gap: 12px; }
+  .sense header { margin-bottom: 8px; }
+  .part-of-speech {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--accent);
+  }
+  .definitions { margin: 0; padding-left: 20px; }
+  .definitions li { margin: 6px 0; }
+  .examples,
+  .synonyms {
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border);
+  }
+  .examples h4,
+  .synonyms h4 {
+    margin: 0 0 6px;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--text-muted);
+  }
+  .examples ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
+  .examples li { margin: 4px 0; font-style: italic; }
+  .syn-pills { display: flex; flex-wrap: wrap; gap: 6px; }
+  .syn-pill {
+    padding: 3px 10px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    border-radius: 999px;
+    font-size: 13px;
+    text-decoration: none;
+  }
+  .syn-pill:hover { text-decoration: none; background: #d8e6ff; }
+
+  .actions { margin-top: 16px; text-align: center; }
+  .not-found p { margin: 8px 0; color: var(--text-muted); }
+</style>

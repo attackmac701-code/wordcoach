@@ -1,0 +1,66 @@
+---
+import Layout from "../layouts/Layout.astro";
+export const prerender = true;
+
+const lastUpdated = "May 1, 2026";
+---
+
+<Layout
+  title="Terms of Use · WordCoach"
+  description="Terms of use for WordCoach."
+>
+  <h1>Terms of Use</h1>
+  <p class="meta">Last updated: {lastUpdated}</p>
+
+  <p>
+    By using WordCoach (<a href="https://wordcoach.io">wordcoach.io</a>) you
+    agree to these terms. We've tried to keep them plain.
+  </p>
+
+  <h2>What WordCoach is</h2>
+  <p>
+    WordCoach is a free educational word tool. It returns word lists,
+    definitions, syllable breakdowns, and difficulty estimates for the
+    letters you provide.
+  </p>
+
+  <h2>How you can use it</h2>
+  <ul>
+    <li>For personal, educational, or classroom use, including by ESL learners, teachers, and students.</li>
+    <li>You may share screenshots and link to pages on the site.</li>
+    <li>Don't scrape the site at high volume or attempt to automate large numbers of requests; this disrupts service for other learners.</li>
+    <li>Don't use the site to harass, defame, or break the law.</li>
+  </ul>
+
+  <h2>Accuracy</h2>
+  <p>
+    Definitions and difficulty estimates are provided "as-is" from open-source
+    data. We try to keep them useful, but we make no guarantee they are
+    complete, current, or appropriate for every academic or professional
+    context.
+  </p>
+
+  <h2>No warranty</h2>
+  <p>
+    The site is provided without warranties of any kind. We are not liable for
+    any losses arising from your use of WordCoach.
+  </p>
+
+  <h2>Changes</h2>
+  <p>
+    We may update these terms over time. The "Last updated" date will reflect
+    the most recent revision.
+  </p>
+
+  <h2>Contact</h2>
+  <p>
+    Questions about these terms? <a href="/contact">Get in touch</a>.
+  </p>
+</Layout>
+
+<style>
+  .meta { color: var(--text-muted); font-size: 13px; margin-top: -8px; }
+  h2 { margin-top: 28px; }
+  ul { padding-left: 22px; }
+  ul li { margin: 6px 0; }
+</style>

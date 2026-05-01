@@ -1,0 +1,53 @@
+---
+import Layout from "../layouts/Layout.astro";
+export const prerender = true;
+---
+
+<Layout
+  title="Contact · WordCoach"
+  description="Get in touch with the WordCoach team."
+>
+  <h1>Contact</h1>
+  <p class="lede">
+    Questions, feedback, or a word that's misbehaving? We'd love to hear from
+    you.
+  </p>
+
+  <section class="card">
+    <h2>Email</h2>
+    <p>
+      Reach us at <a href="mailto:hello@wordcoach.io">hello@wordcoach.io</a>.
+    </p>
+    <p class="muted">
+      We're a small team — please give us a few days to reply.
+    </p>
+  </section>
+
+  <section class="card">
+    <h2>Common questions</h2>
+    <h3>How is difficulty calculated?</h3>
+    <p>
+      We use a public word-frequency corpus to estimate which CEFR level
+      (A1–C2) a word fits best. Common words like "the" sit at A1; rare
+      specialist words sit at C2.
+    </p>
+
+    <h3>Where do definitions come from?</h3>
+    <p>
+      We pull definitions from the open-source dictionary API at
+      <a href="https://dictionaryapi.dev" rel="noopener noreferrer">dictionaryapi.dev</a>.
+      For words it doesn't cover, we link out to Wiktionary.
+    </p>
+
+    <h3>Can I suggest a feature?</h3>
+    <p>Yes! Email us — feedback from teachers and learners shapes what we build next.</p>
+  </section>
+</Layout>
+
+<style>
+  .lede { color: var(--text-muted); font-size: 17px; max-width: 60ch; }
+  .card { margin: 16px 0; }
+  .card h2 { margin-top: 0; }
+  .card h3 { font-size: 16px; margin: 16px 0 4px; }
+  .muted { color: var(--text-muted); font-size: 14px; }
+</style>

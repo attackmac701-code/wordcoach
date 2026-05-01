@@ -1,0 +1,55 @@
+---
+// AdSlot.astro
+//
+// Reserved space for future ads (Google AdSense or similar). Today this is a
+// dimensioned empty container so layout is stable now and we can drop in real
+// ad code later in a single place.
+//
+// Usage: <AdSlot slot="home-bottom" />
+//
+// To activate ads later:
+//   1. Set PUBLIC_ADSENSE_CLIENT in env (e.g. ca-pub-1234567890)
+//   2. Replace the inner placeholder with the AdSense `<ins>` tag.
+//   3. Add the AdSense loader script to Layout.astro (one line).
+//
+// We only render the slot when AdSense is enabled in env. In dev or pre-launch
+// we render nothing so users don't see an empty box.
+
+interface Props {
+  slot: string;
+  /** Reserve approximate ad height to prevent layout shift later. */
+  reserve?: "leaderboard" | "rectangle" | "responsive";
+}
+
+const { slot, reserve = "responsive" } = Astro.props;
+
+// Public env vars are exposed to client builds when prefixed PUBLIC_.
+const adsEnabled = import.meta.env.PUBLIC_ADSENSE_CLIENT ? true : false;
+---
+
+{adsEnabled && (
+  <div class={`ad-slot ad-${reserve}`} data-slot={slot} aria-hidden="true">
+    {/* AdSense ins tag goes here once we're approved. */}
+    <span class="ad-label">Advertisement</span>
+  </div>
+)}
+
+<style>
+  .ad-slot {
+    margin: 24px 0;
+    background: var(--bg);
+    border: 1px dashed var(--border);
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--text-muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+  }
+  .ad-leaderboard { min-height: 90px; }
+  .ad-rectangle { min-height: 250px; }
+  .ad-responsive { min-height: 100px; }
+  .ad-label { opacity: 0.6; }
+</style>

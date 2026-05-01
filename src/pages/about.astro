@@ -1,0 +1,47 @@
+---
+import Layout from "../layouts/Layout.astro";
+
+// Static, no per-request data — pre-render at build time for SEO.
+export const prerender = true;
+---
+
+<Layout
+  title="About WordCoach"
+  description="WordCoach is an educational word unscrambler — built for learners, teachers, and curious minds."
+>
+  <h1>About WordCoach</h1>
+
+  <p class="lede">
+    WordCoach helps you learn while you play. We're not just a Scrabble cheat —
+    every word comes with a definition, part of speech, and example, so you walk
+    away knowing more than you did when you started.
+  </p>
+
+  <h2>Who it's for</h2>
+  <ul>
+    <li><strong>ESL learners</strong> practicing English vocabulary</li>
+    <li><strong>Teachers and tutors</strong> building word puzzles and games</li>
+    <li><strong>Parents</strong> helping with homework or word games</li>
+    <li><strong>Anyone</strong> who's stuck on a Words With Friends turn</li>
+  </ul>
+
+  <h2>How it works</h2>
+  <p>
+    Type the letters you have. We find every word those letters can make,
+    grouped by length, with Scrabble scores. Click any word to see what it
+    means, how to use it, and how hard it is.
+  </p>
+
+  <h2>The dictionary</h2>
+  <p>
+    We use the public-domain ENABLE word list (172,000+ words) — the same one
+    used by Words With Friends and many word games. Definitions come from a
+    free open-source dictionary API.
+  </p>
+</Layout>
+
+<style>
+  .lede { font-size: 17px; color: var(--text-muted); max-width: 60ch; }
+  ul { padding-left: 20px; }
+  ul li { margin: 6px 0; }
+</style>
