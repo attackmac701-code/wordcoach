@@ -1,0 +1,60 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+
+const guides = [
+  {
+    href: "/guides/how-to-unscramble-words",
+    title: "How to Unscramble Words",
+    desc: "Tips, tricks, and strategies for finding words in a scrambled set of letters — with or without a tool.",
+  },
+  {
+    href: "/guides/esl-vocabulary-practice",
+    title: "ESL Vocabulary Practice",
+    desc: "Build English vocabulary that sticks. CEFR levels explained, plus the techniques that actually work.",
+  },
+  {
+    href: "/guides/word-games-for-kids",
+    title: "Word Games for Kids",
+    desc: "Fun classroom and home activities that build spelling and vocabulary without feeling like homework.",
+  },
+  {
+    href: "/guides/common-english-words",
+    title: "The 100 Most Common English Words",
+    desc: "Master these 100 words and understand roughly half of all written English. Essential for beginners.",
+  },
+  {
+    href: "/guides/scrabble-word-finder",
+    title: "Scrabble Word Finder",
+    desc: "Find every word you can play from your Scrabble or Words With Friends rack — with definitions and point values.",
+  },
+];
+---
+
+<Layout
+  title="Word Learning Guides | WordCoach"
+  description="Free guides on unscrambling, ESL vocabulary, word games for kids, Scrabble strategy, and common English words."
+>
+  <h1>Word Learning Guides</h1>
+  <p class="lede">Tips, strategies, and resources for word learners, teachers, and game players.</p>
+
+  <div class="guide-list">
+    {guides.map(g => (
+      <a href={g.href} class="guide-card">
+        <h2>{g.title}</h2>
+        <p>{g.desc}</p>
+        <span class="read-more">Read guide →</span>
+      </a>
+    ))}
+  </div>
+</Layout>
+
+<style>
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 32px; }
+  .guide-list { display: flex; flex-direction: column; gap: 16px; }
+  .guide-card { display: block; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 20px 24px; text-decoration: none; color: var(--text); transition: border-color 0.15s, box-shadow 0.15s; }
+  .guide-card:hover { border-color: var(--accent); box-shadow: var(--shadow); text-decoration: none; }
+  .guide-card h2 { margin: 0 0 6px; font-size: 18px; color: var(--accent); }
+  .guide-card p { margin: 0 0 10px; color: var(--text-muted); font-size: 14px; line-height: 1.5; }
+  .read-more { font-size: 13px; color: var(--accent); font-weight: 500; }
+</style>

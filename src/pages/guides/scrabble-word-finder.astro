@@ -1,0 +1,116 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+---
+
+<Layout
+  title="Scrabble Word Finder — Find Words From Your Letters | WordCoach"
+  description="Find every Scrabble and Words With Friends word from your letters. Free tool with definitions, Scrabble scores, and CEFR difficulty levels."
+>
+  <article>
+    <h1>Scrabble Word Finder</h1>
+    <p class="lede">
+      Stuck on your Scrabble rack? Enter your letters below and find every valid word you can play —
+      with definitions so you actually learn them.
+    </p>
+
+    <div class="tool-link-card">
+      <p>🔤 <strong>Use the free word finder:</strong> <a href="/">WordCoach Unscrambler →</a></p>
+      <p class="hint">Type up to 15 letters (include a blank tile as any letter you want). Results are sorted by word length and include Scrabble point values.</p>
+    </div>
+
+    <h2>What makes a good Scrabble word?</h2>
+    <p>
+      High-scoring Scrabble words usually combine one or more of these factors:
+    </p>
+    <ul>
+      <li><strong>High-value letters:</strong> Q (10pts), Z (10pts), J (8pts), X (8pts), K (5pts)</li>
+      <li><strong>Word length:</strong> 7-letter words earn a 50-point "bingo" bonus</li>
+      <li><strong>Premium squares:</strong> Landing on Double/Triple Word Score squares multiplies everything</li>
+      <li><strong>Hooks:</strong> Words that can have a letter added to the front or back (turning RAIN → TRAIN → TRAINS)</li>
+    </ul>
+
+    <h2>Essential two-letter words every Scrabble player should know</h2>
+    <p>
+      Two-letter words are the foundation of advanced Scrabble play. They let you make parallel
+      plays, create multiple words at once, and dump high-value tiles in tight spots.
+    </p>
+    <div class="two-letter-grid">
+      {["AA","AB","AD","AE","AG","AH","AI","AL","AM","AN","AR","AS","AT","AW","AX","AY",
+        "BA","BE","BI","BO","BY","DA","DE","DO","ED","EF","EH","EL","EM","EN","ER","ES","ET","EW","EX",
+        "FA","FE","GI","GO","HA","HE","HI","HM","HO","ID","IF","IN","IS","IT","JO","KA","KI","LA","LI",
+        "LO","MA","ME","MI","MM","MO","MU","MY","NA","NE","NO","NU","OD","OE","OF","OH","OI","OK","OM",
+        "ON","OP","OR","OS","OW","OX","OY","PA","PE","PI","PO","QI","RE","SH","SI","SO","TA","TE","TI",
+        "TO","UH","UM","UN","UP","UR","US","UT","WE","WO","XI","XU","YA","YE","YO","ZA"].map(w => (
+        <span class="two-letter">{w}</span>
+      ))}
+    </div>
+    <p class="table-note">Valid in the Official Scrabble Players Dictionary (OSPD5) and TWL06. Some may differ in SOWPODS (international).</p>
+
+    <h2>High-value words with Q (no U needed)</h2>
+    <p>
+      The Q tile is worth 10 points but almost always needs a U — except for these valid words:
+    </p>
+    <ul>
+      <li><strong>QI</strong> (2 letters) — the vital force in Chinese philosophy (10pts)</li>
+      <li><strong>QOPH</strong> (4 letters) — 19th letter of the Hebrew alphabet</li>
+      <li><strong>QANAT</strong> (5 letters) — ancient irrigation tunnel system</li>
+      <li><strong>QIGONG</strong> (6 letters) — Chinese exercise system</li>
+      <li><strong>QINTAR</strong> (6 letters) — Albanian monetary unit</li>
+    </ul>
+
+    <h2>High-value words with Z</h2>
+    <ul>
+      <li><strong>ZA</strong> — slang for pizza (2 letters, 11pts)</li>
+      <li><strong>ZAX</strong> — a tool for cutting roofing slates (3 letters, 19pts)</li>
+      <li><strong>ZEP</strong> — a large sandwich (3 letters, 14pts)</li>
+      <li><strong>ZOEAE</strong> — larval form of crustaceans (5 letters)</li>
+      <li><strong>ZYMURGY</strong> — the chemistry of fermentation (7 letters)</li>
+    </ul>
+
+    <h2>Words With Friends vs. Scrabble: key differences</h2>
+    <div class="diff-table">
+      <div class="diff-row header"><span>Feature</span><span>Scrabble</span><span>Words With Friends</span></div>
+      <div class="diff-row"><span>Board size</span><span>15×15</span><span>15×15</span></div>
+      <div class="diff-row"><span>Premium square layout</span><span>Classic</span><span>Different positions</span></div>
+      <div class="diff-row"><span>Letter values</span><span>Traditional</span><span>Slightly different</span></div>
+      <div class="diff-row"><span>Word list</span><span>TWL / SOWPODS</span><span>ENABLE (similar)</span></div>
+      <div class="diff-row"><span>Blank tiles</span><span>2</span><span>2</span></div>
+    </div>
+    <p>
+      Both games accept most of the same words. WordCoach uses the ENABLE word list, which covers
+      the vast majority of valid plays in both games.
+    </p>
+
+    <h2>Strategy tips for beginners</h2>
+    <ol>
+      <li><strong>Don't save your S tiles.</strong> Beginners hoard S for big plays; experts use them regularly for +20–30 points by pluralizing existing words.</li>
+      <li><strong>Keep your rack balanced.</strong> Aim for 2–3 vowels and 4–5 consonants. A balanced rack gives you more options.</li>
+      <li><strong>Know when to exchange tiles.</strong> If you have UUIIOO on your rack, it's often better to exchange 4–5 tiles and forfeit a turn than to play a 5-point word.</li>
+      <li><strong>Learn the two-letter words.</strong> The grid above is worth memorizing — these words open up plays your opponent won't see coming.</li>
+      <li><strong>Block, don't just score.</strong> Sometimes the best move prevents your opponent from landing on a Triple Word Score next turn.</li>
+    </ol>
+
+    <p class="cta-block">
+      Find your next play → <a href="/">Enter your letters in WordCoach →</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 72ch; }
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
+  ul, ol { padding-left: 20px; }
+  ul li, ol li { margin: 6px 0; }
+  .tool-link-card { background: var(--accent-soft); border: 1px solid #c5d9fc; border-radius: 10px; padding: 16px 20px; margin-bottom: 28px; }
+  .tool-link-card p { margin: 0 0 6px; }
+  .hint { font-size: 13px; color: var(--text-muted); }
+  .two-letter-grid { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 8px; }
+  .two-letter { background: var(--surface); border: 1px solid var(--border); border-radius: 5px; padding: 4px 8px; font-family: monospace; font-size: 13px; font-weight: 600; }
+  .table-note { font-size: 12px; color: var(--text-muted); margin-bottom: 24px; }
+  .diff-table { margin: 12px 0 20px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .diff-row { display: grid; grid-template-columns: 1.2fr 1fr 1fr; gap: 12px; padding: 8px 12px; border-radius: 6px; }
+  .diff-row.header { font-weight: 700; color: var(--text-muted); }
+  .diff-row:not(.header) { background: var(--surface); border: 1px solid var(--border); }
+  .cta-block { margin-top: 32px; padding: 16px 20px; background: var(--accent-soft); border-radius: 10px; font-size: 16px; }
+</style>

@@ -1,0 +1,122 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+---
+
+<Layout
+  title="How to Unscramble Words — Tips, Tricks & Tools | WordCoach"
+  description="Learn how to unscramble words fast with proven strategies. Spot prefixes, suffixes, vowel patterns, and common letter combos — plus a free unscrambler tool."
+>
+  <article>
+    <h1>How to Unscramble Words</h1>
+    <p class="lede">
+      Whether you're stuck in Scrabble, playing Words With Friends, or working through a word puzzle,
+      unscrambling letters is a learnable skill. Here's how to do it faster — with or without a tool.
+    </p>
+
+    <h2>1. Sort your vowels and consonants</h2>
+    <p>
+      The first thing to do: separate your letters into vowels (A, E, I, O, U) and consonants.
+      Most English words have a vowel-to-consonant ratio of roughly 2:5. If you have too many vowels
+      or consonants, that tells you a lot about what patterns to expect.
+    </p>
+    <ul>
+      <li><strong>Many vowels?</strong> Look for words like <em>audio</em>, <em>queue</em>, or <em>oui</em>.</li>
+      <li><strong>Few vowels?</strong> Think of short words: <em>gym</em>, <em>fly</em>, <em>cry</em>.</li>
+    </ul>
+
+    <h2>2. Look for common prefixes and suffixes</h2>
+    <p>
+      A large chunk of English words are built from recognizable parts. Spotting these in your
+      scrambled letters dramatically narrows the field:
+    </p>
+    <ul>
+      <li><strong>Prefixes:</strong> UN–, RE–, PRE–, DE–, DIS–, IN–, EX–, OUT–</li>
+      <li><strong>Suffixes:</strong> –ING, –ED, –ER, –EST, –LY, –TION, –NESS, –MENT, –ABLE, –FUL</li>
+    </ul>
+    <p>
+      Example: if you have the letters <em>G, N, I, R, U, N, N, I</em> — you might spot
+      the –ING suffix right away, which leaves you with R, U, N, N → <strong>RUNNING</strong>.
+    </p>
+
+    <h2>3. Find common letter pairs (digraphs)</h2>
+    <p>
+      Some letters almost always travel together. Scanning for these pairs first can unlock a word quickly:
+    </p>
+    <ul>
+      <li><strong>TH, SH, CH, PH, WH</strong> — very common at the start or end of words</li>
+      <li><strong>QU</strong> — Q is almost always followed by U in English</li>
+      <li><strong>CK, NG, NK</strong> — common at word endings</li>
+      <li><strong>ST, SP, SK, SC, SL, SM, SN, SW</strong> — common openers</li>
+    </ul>
+
+    <h2>4. Try short words first</h2>
+    <p>
+      In games like Scrabble, a 3–4 letter word is often worth more strategically than hunting for
+      a 7-letter bingo. Common short words to look for: ARE, ERA, EAR, ATE, EAT, TAE, THE, SHE,
+      HIM, TIN, SIN, RAN, TAN.
+    </p>
+
+    <h2>5. Rearrange on paper (or in your head)</h2>
+    <p>
+      Write the letters in a circle rather than a line. Your brain tends to read left-to-right and
+      gets locked into a single sequence. A circle breaks that habit and surfaces new patterns.
+    </p>
+
+    <h2>6. Use a word unscrambler</h2>
+    <p>
+      When you're really stuck — or you want to learn what words are possible so you can recognize
+      them next time — use a tool. <a href="/">WordCoach's free unscrambler</a> shows every word
+      your letters can make, sorted by length, with full definitions so you actually learn the words
+      instead of just copying answers.
+    </p>
+
+    <h2>Common scrambled word examples</h2>
+    <div class="examples">
+      <div class="example-row">
+        <span class="scrambled">AELPT</span>
+        <span class="arrow">→</span>
+        <span class="answer"><a href="/word/plate">PLATE</a>, <a href="/word/petal">PETAL</a>, <a href="/word/leapt">LEAPT</a></span>
+      </div>
+      <div class="example-row">
+        <span class="scrambled">ETINS</span>
+        <span class="arrow">→</span>
+        <span class="answer"><a href="/word/tines">TINES</a>, <a href="/word/inset">INSET</a>, <a href="/word/stein">STEIN</a></span>
+      </div>
+      <div class="example-row">
+        <span class="scrambled">RAEST</span>
+        <span class="arrow">→</span>
+        <span class="answer"><a href="/word/stare">STARE</a>, <a href="/word/tears">TEARS</a>, <a href="/word/rates">RATES</a></span>
+      </div>
+      <div class="example-row">
+        <span class="scrambled">AELGN</span>
+        <span class="arrow">→</span>
+        <span class="answer"><a href="/word/angel">ANGEL</a>, <a href="/word/angle">ANGLE</a>, <a href="/word/glean">GLEAN</a></span>
+      </div>
+    </div>
+
+    <h2>Practice makes permanent</h2>
+    <p>
+      The more words you know, the faster you'll unscramble them — because you're recognizing,
+      not solving. Use WordCoach's word pages to build your vocabulary: every word entry includes
+      its definition, part of speech, CEFR difficulty level, and example sentences.
+    </p>
+
+    <p class="cta-block">
+      Ready to practice? <a href="/">Try the free word unscrambler →</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 72ch; }
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
+  ul { padding-left: 20px; }
+  ul li { margin: 6px 0; }
+  .examples { margin: 16px 0 24px; display: flex; flex-direction: column; gap: 10px; }
+  .example-row { display: flex; align-items: center; gap: 12px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 16px; }
+  .scrambled { font-family: monospace; font-size: 15px; font-weight: 700; color: var(--text); letter-spacing: 2px; min-width: 70px; }
+  .arrow { color: var(--text-muted); }
+  .answer { color: var(--text); font-size: 15px; }
+  .cta-block { margin-top: 32px; padding: 16px 20px; background: var(--accent-soft); border-radius: 10px; font-size: 16px; }
+</style>

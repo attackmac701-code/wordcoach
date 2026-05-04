@@ -1,0 +1,119 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+
+const topWords = [
+  ["the","a/an","and","to","of"],
+  ["in","is","it","you","that"],
+  ["he","was","for","on","are"],
+  ["with","as","at","be","by"],
+  ["this","have","from","or","one"],
+  ["had","but","not","what","all"],
+  ["were","we","when","your","can"],
+  ["said","there","use","an","each"],
+  ["which","she","do","how","their"],
+  ["if","will","up","other","about"],
+  ["out","many","then","them","these"],
+  ["so","some","her","would","make"],
+  ["like","him","into","time","has"],
+  ["look","two","more","write","go"],
+  ["see","number","no","way","could"],
+  ["people","my","than","first","water"],
+  ["been","call","who","oil","its"],
+  ["now","find","long","down","day"],
+  ["did","get","come","made","may"],
+  ["part","over","new","sound","take"],
+];
+---
+
+<Layout
+  title="100 Most Common English Words — Frequency List for Learners | WordCoach"
+  description="The 100 most common English words, based on word frequency research. Essential vocabulary for ESL learners, beginners, and anyone building reading fluency."
+>
+  <article>
+    <h1>The 100 Most Common English Words</h1>
+    <p class="lede">
+      Master these 100 words and you can understand roughly 50% of all written English.
+      They're the foundation of fluency — the invisible scaffolding every sentence hangs on.
+    </p>
+
+    <h2>Why these words matter</h2>
+    <p>
+      English has over 170,000 words in current use — but you don't need them all. Word
+      frequency research (Zipf's Law) shows that a tiny number of words account for most of
+      what we say and write. The top 100 words appear in nearly half of all English text.
+      The top 1,000 cover about 89%.
+    </p>
+    <p>
+      For ESL learners, this is good news: you don't need to learn 170,000 words to be fluent.
+      You need the right 1,000–5,000 words, used confidently.
+    </p>
+
+    <h2>The 100 most common English words</h2>
+    <p class="table-note">Based on the Oxford English Corpus and similar large-scale frequency studies.</p>
+    <div class="word-grid">
+      {topWords.map((row, i) =>
+        row.map((word, j) => (
+          <div class="word-chip">
+            <span class="rank">{i * 5 + j + 1}</span>
+            <span class="word">{word}</span>
+          </div>
+        ))
+      )}
+    </div>
+
+    <h2>How to learn these words (if you don't know them)</h2>
+    <p>
+      If you're a true beginner, most of these will be unfamiliar. Here's how to internalize them:
+    </p>
+    <ol>
+      <li><strong>Group them by type.</strong> Articles (the, a, an), pronouns (he, she, it, they), prepositions (in, on, at, by, for), verbs (be, have, do, get, make). Patterns make memorization easier.</li>
+      <li><strong>See them in sentences.</strong> Don't memorize "the" in isolation — read "the cat sat on the mat." Context anchors meaning.</li>
+      <li><strong>Read simple texts aloud.</strong> Children's books, graded readers, and simple news articles use these words constantly. Repeated natural exposure beats flashcards.</li>
+      <li><strong>Notice them in the wild.</strong> Once you start paying attention, you'll see these words everywhere — on signs, in songs, in conversations. That noticing is itself practice.</li>
+    </ol>
+
+    <h2>Beyond the top 100: What to learn next</h2>
+    <p>
+      Once these are automatic, work your way through:
+    </p>
+    <ul>
+      <li><strong>Top 1,000 words</strong> — covers ~89% of text; the Oxford 3000 is a great list</li>
+      <li><strong>Academic vocabulary</strong> — the Academic Word List (AWL) for university reading</li>
+      <li><strong>Topic vocabulary</strong> — words specific to your job, hobby, or interests</li>
+      <li><strong>Idioms and collocations</strong> — how native speakers actually combine words</li>
+    </ul>
+
+    <h2>Practice with word games</h2>
+    <p>
+      Many of the top 100 words are short (2–5 letters) — perfect for unscrambling practice.
+      Unscrambling forces you to really look at spelling, which reinforces recognition speed.
+    </p>
+    <p>Try unscrambling these common words:</p>
+    <ul>
+      <li><a href="/?letters=eth">ETH</a> → THE</li>
+      <li><a href="/?letters=dna">DNA</a> → AND</li>
+      <li><a href="/?letters=rof">ROF</a> → FOR</li>
+      <li><a href="/?letters=ttha">TTHA</a> → THAT</li>
+      <li><a href="/?letters=thwi">THWI</a> → WITH</li>
+    </ul>
+
+    <p class="cta-block">
+      Explore any word in depth → <a href="/">Use the free WordCoach unscrambler</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 72ch; }
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
+  ol, ul { padding-left: 20px; }
+  ol li, ul li { margin: 8px 0; }
+  .table-note { font-size: 13px; color: var(--text-muted); margin-bottom: 12px; }
+  .word-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin: 0 0 28px; }
+  .word-chip { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 8px 10px; display: flex; flex-direction: column; align-items: center; gap: 2px; }
+  .rank { font-size: 10px; color: var(--text-muted); }
+  .word { font-size: 14px; font-weight: 600; }
+  .cta-block { margin-top: 32px; padding: 16px 20px; background: var(--accent-soft); border-radius: 10px; font-size: 16px; }
+  @media (max-width: 500px) { .word-grid { grid-template-columns: repeat(3, 1fr); } }
+</style>

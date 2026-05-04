@@ -1,0 +1,126 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+---
+
+<Layout
+  title="ESL Vocabulary Practice — Build English Skills With Word Games | WordCoach"
+  description="Practical ESL vocabulary tips for English learners at every level. Use word games, unscrambling, and spaced repetition to grow your English vocabulary fast."
+>
+  <article>
+    <h1>ESL Vocabulary Practice: Learn English Words That Stick</h1>
+    <p class="lede">
+      Building an English vocabulary takes time — but the right methods make it much faster.
+      Here's what actually works, from A1 beginners to advanced C2 learners.
+    </p>
+
+    <h2>Why vocabulary matters more than grammar (at first)</h2>
+    <p>
+      Grammar gives you structure, but vocabulary gives you meaning. Researchers estimate that
+      knowing the 2,000 most common English words lets you understand about 95% of everyday
+      conversation. Knowing 5,000–10,000 words gets you to fluent reading. Start there.
+    </p>
+
+    <h2>The CEFR levels explained</h2>
+    <p>
+      The Common European Framework of Reference (CEFR) divides language ability into six levels.
+      WordCoach tags every word with its CEFR level so you always practice at the right difficulty:
+    </p>
+    <div class="level-table">
+      <div class="level-row header">
+        <span>Level</span><span>Name</span><span>What you can do</span>
+      </div>
+      <div class="level-row"><span class="badge a1">A1</span><span>Beginner</span><span>Greet people, ask basic questions</span></div>
+      <div class="level-row"><span class="badge a2">A2</span><span>Elementary</span><span>Talk about family, shopping, everyday topics</span></div>
+      <div class="level-row"><span class="badge b1">B1</span><span>Intermediate</span><span>Handle travel, work, familiar topics</span></div>
+      <div class="level-row"><span class="badge b2">B2</span><span>Upper-Intermediate</span><span>Discuss complex ideas, read news</span></div>
+      <div class="level-row"><span class="badge c1">C1</span><span>Advanced</span><span>Fluid, flexible use in demanding contexts</span></div>
+      <div class="level-row"><span class="badge c2">C2</span><span>Mastery</span><span>Understand virtually everything you hear or read</span></div>
+    </div>
+
+    <h2>5 techniques that actually work</h2>
+
+    <h3>1. Learn words in context, not lists</h3>
+    <p>
+      Memorizing random word lists is inefficient. Words stick when you see them used in sentences.
+      When you look up a word, read the example sentence out loud. Then make your own sentence.
+      That's three exposures in 30 seconds.
+    </p>
+
+    <h3>2. Use spaced repetition</h3>
+    <p>
+      Review words right before you'd normally forget them. Apps like Anki use algorithms to
+      schedule this automatically. For manual study: review a new word after 1 day, then 3 days,
+      then 7 days, then 30 days. By then it's in long-term memory.
+    </p>
+
+    <h3>3. Learn word families together</h3>
+    <p>
+      English words come in families. Learning one root multiplies your vocabulary:
+    </p>
+    <ul>
+      <li><strong>teach</strong> → teacher, teaching, taught, teachable, unteachable</li>
+      <li><strong>create</strong> → creation, creative, creator, recreate, creativity</li>
+      <li><strong>happy</strong> → happiness, happily, unhappy, unhappiness</li>
+    </ul>
+
+    <h3>4. Practice with word games</h3>
+    <p>
+      Games create the stress-free repetition your brain needs. Unscrambling words is especially
+      effective because it forces you to really look at the letters — you can't just skim past
+      a word the way you might in reading. Try unscrambling:
+    </p>
+    <ul>
+      <li>A1 words: <a href="/?letters=cat">CAT</a>, <a href="/?letters=dog">DOG</a>, <a href="/?letters=run">RUN</a></li>
+      <li>B1 words: <a href="/?letters=garden">GARDEN</a>, <a href="/?letters=travel">TRAVEL</a>, <a href="/?letters=listen">LISTEN</a></li>
+      <li>C1 words: <a href="/?letters=imagine">IMAGINE</a>, <a href="/?letters=achieve">ACHIEVE</a></li>
+    </ul>
+
+    <h3>5. Read widely at the right level</h3>
+    <p>
+      "Extensive reading" — reading large amounts of material slightly below your level — is one
+      of the most powerful vocabulary builders. At A2/B1: children's books, graded readers, simple
+      news sites like <em>Simple English Wikipedia</em>. At B2+: regular news, novels, podcasts
+      with transcripts.
+    </p>
+
+    <h2>Daily vocabulary goals by level</h2>
+    <ul>
+      <li><strong>A1–A2:</strong> 5–10 new words per day</li>
+      <li><strong>B1–B2:</strong> 10–15 new words per day</li>
+      <li><strong>C1–C2:</strong> 5–10 deep words per day (idioms, collocations, nuance)</li>
+    </ul>
+
+    <h2>Use WordCoach for daily practice</h2>
+    <p>
+      WordCoach's <a href="/">word unscrambler</a> shows you the CEFR level of every result.
+      Start a session by typing letters you're curious about — or pick words from your textbook
+      and unscramble them to cement the spelling. Every result links to a full definition page
+      with examples.
+    </p>
+
+    <p class="cta-block">
+      Start practicing now → <a href="/">Try the free unscrambler</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 72ch; }
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
+  ul { padding-left: 20px; }
+  ul li { margin: 6px 0; }
+  h3 { font-size: 18px; margin: 20px 0 8px; }
+  .level-table { margin: 16px 0 24px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .level-row { display: grid; grid-template-columns: 56px 1fr 2fr; gap: 12px; padding: 8px 12px; border-radius: 6px; align-items: center; }
+  .level-row.header { font-weight: 700; color: var(--text-muted); background: none; }
+  .level-row:not(.header) { background: var(--surface); border: 1px solid var(--border); }
+  .badge { display: inline-block; padding: 2px 7px; border-radius: 4px; font-weight: 700; font-size: 12px; text-align: center; }
+  .a1 { background: #d1fae5; color: #065f46; }
+  .a2 { background: #d1fae5; color: #065f46; }
+  .b1 { background: #fef3c7; color: #92400e; }
+  .b2 { background: #fef3c7; color: #92400e; }
+  .c1 { background: #fee2e2; color: #991b1b; }
+  .c2 { background: #fee2e2; color: #991b1b; }
+  .cta-block { margin-top: 32px; padding: 16px 20px; background: var(--accent-soft); border-radius: 10px; font-size: 16px; }
+</style>

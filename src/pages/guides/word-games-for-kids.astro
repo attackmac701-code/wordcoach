@@ -1,0 +1,127 @@
+---
+import Layout from "../../layouts/Layout.astro";
+export const prerender = true;
+---
+
+<Layout
+  title="Word Games for Kids — Fun Classroom & Home Activities | WordCoach"
+  description="The best word games for kids and classrooms. Unscrambling, spelling bees, word searches, and vocabulary activities that make learning English fun."
+>
+  <article>
+    <h1>Word Games for Kids: Fun Ways to Build Vocabulary</h1>
+    <p class="lede">
+      Kids learn vocabulary best when they don't know they're learning. The right word games
+      build spelling, reading, and vocabulary simultaneously — without feeling like homework.
+    </p>
+
+    <h2>Why word games work</h2>
+    <p>
+      Research in language acquisition consistently shows that playful, low-stakes repetition
+      beats rote memorization. When kids are playing, their brains are relaxed and receptive.
+      The challenge of a puzzle creates engagement; the reward of solving it creates a memory.
+    </p>
+
+    <h2>5 word games kids love</h2>
+
+    <h3>1. Word Unscrambling</h3>
+    <p>
+      Give kids a jumbled set of letters and ask them to find the hidden word. Start with short,
+      familiar words (3–4 letters) and increase length as confidence grows.
+    </p>
+    <p><strong>Try it:</strong> Unscramble <a href="/?letters=cat">TAC</a> · <a href="/?letters=dog">ODG</a> · <a href="/?letters=play">YLPA</a> · <a href="/?letters=garden">RDNAEG</a></p>
+    <p>
+      <strong>Why it works:</strong> Unscrambling forces kids to consider letter arrangements,
+      reinforcing spelling patterns in a way that passive reading doesn't.
+    </p>
+
+    <h3>2. The Spelling Bee Format</h3>
+    <p>
+      Classic for a reason. Oral spelling under gentle time pressure builds automaticity — the
+      ability to spell without thinking. For classroom use, group words by CEFR level so all
+      students can participate at their own level.
+    </p>
+    <p>
+      <strong>Tip:</strong> After spelling, ask the student to use the word in a sentence.
+      That's vocabulary learning, not just spelling drill.
+    </p>
+
+    <h3>3. Word Chains</h3>
+    <p>
+      Each player says a word that starts with the last letter of the previous word.
+      <em>CAT → TREE → EAR → ROSE → ELEPHANT → ...</em>
+    </p>
+    <p>
+      No materials needed. Perfect for car trips, waiting rooms, or transition time between
+      classes. Builds vocabulary recall and phonological awareness.
+    </p>
+
+    <h3>4. Boggle / Letter Grid</h3>
+    <p>
+      Draw a 4×4 grid of letters on a whiteboard or paper. Students find as many words as
+      possible in 2 minutes by connecting adjacent letters. Score by word length.
+    </p>
+    <p>
+      <strong>Classroom variant:</strong> Give bonus points for words that appear in that
+      week's reading — vocabulary review built into a game.
+    </p>
+
+    <h3>5. Crossword Puzzles</h3>
+    <p>
+      Crosswords work vocabulary in context (the clue), spelling (the grid), and lateral
+      thinking (fitting crossing words). Free printable crosswords are widely available,
+      and many teachers create their own from lesson vocabulary.
+    </p>
+
+    <h2>Age-appropriate word game guide</h2>
+    <div class="age-table">
+      <div class="age-row header"><span>Ages</span><span>Best games</span><span>Letter count</span></div>
+      <div class="age-row"><span>5–7</span><span>Word chains, simple unscrambling</span><span>3–4 letters</span></div>
+      <div class="age-row"><span>8–10</span><span>Boggle, spelling bee, crosswords</span><span>4–6 letters</span></div>
+      <div class="age-row"><span>11–14</span><span>Scrabble, advanced unscrambling, word puzzles</span><span>6–8 letters</span></div>
+      <div class="age-row"><span>14+</span><span>Full Scrabble, etymology games, idiom challenges</span><span>Any</span></div>
+    </div>
+
+    <h2>Using WordCoach in the classroom</h2>
+    <p>
+      WordCoach's <a href="/">free unscrambler</a> is designed with learners in mind — not just
+      word game cheaters. Every result shows:
+    </p>
+    <ul>
+      <li>The CEFR difficulty level (A1 through C2)</li>
+      <li>Part of speech and full definition</li>
+      <li>Syllable breakdown and pronunciation hint</li>
+      <li>Example sentence</li>
+    </ul>
+    <p>
+      A teacher can project the unscrambler on a whiteboard, scramble a vocabulary word,
+      and let the class race to figure it out. When they get it, they see the definition
+      immediately — making the connection between form and meaning.
+    </p>
+
+    <h2>Printable starter word list for unscrambling activities</h2>
+    <p>A few ready-to-scramble word sets by grade level:</p>
+    <ul>
+      <li><strong>Grade K–2:</strong> CAT, DOG, RUN, SIT, RED, BIG, SUN, HAT</li>
+      <li><strong>Grade 3–4:</strong> PLANT, BREAD, STORM, SMILE, DREAM, CLOCK</li>
+      <li><strong>Grade 5–6:</strong> SCIENCE, PROBLEM, COUNTRY, FORWARD, JOURNEY</li>
+      <li><strong>Grade 7+:</strong> ADVENTURE, IMPORTANT, WONDERFUL, DISCOVERY</li>
+    </ul>
+
+    <p class="cta-block">
+      Ready to play? <a href="/">Try WordCoach's free word unscrambler →</a>
+    </p>
+  </article>
+</Layout>
+
+<style>
+  article { max-width: 72ch; }
+  .lede { font-size: 17px; color: var(--text-muted); margin-bottom: 24px; }
+  ul { padding-left: 20px; }
+  ul li { margin: 6px 0; }
+  h3 { font-size: 18px; margin: 20px 0 8px; }
+  .age-table { margin: 16px 0 24px; display: flex; flex-direction: column; gap: 4px; font-size: 14px; }
+  .age-row { display: grid; grid-template-columns: 70px 1fr 100px; gap: 12px; padding: 8px 12px; border-radius: 6px; align-items: center; }
+  .age-row.header { font-weight: 700; color: var(--text-muted); }
+  .age-row:not(.header) { background: var(--surface); border: 1px solid var(--border); }
+  .cta-block { margin-top: 32px; padding: 16px 20px; background: var(--accent-soft); border-radius: 10px; font-size: 16px; }
+</style>

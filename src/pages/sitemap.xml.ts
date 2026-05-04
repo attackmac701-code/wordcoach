@@ -12,6 +12,12 @@ const urls = [
   { loc: "/contact", changefreq: "yearly", priority: "0.3" },
   { loc: "/privacy", changefreq: "yearly", priority: "0.3" },
   { loc: "/terms", changefreq: "yearly", priority: "0.3" },
+  // Guide pages
+  { loc: "/guides/how-to-unscramble-words", changefreq: "monthly", priority: "0.8" },
+  { loc: "/guides/esl-vocabulary-practice", changefreq: "monthly", priority: "0.8" },
+  { loc: "/guides/word-games-for-kids", changefreq: "monthly", priority: "0.8" },
+  { loc: "/guides/common-english-words", changefreq: "monthly", priority: "0.8" },
+  { loc: "/guides/scrabble-word-finder", changefreq: "monthly", priority: "0.8" },
   // Seed words — popular examples linked from the homepage.
   { loc: "/word/eating", changefreq: "monthly", priority: "0.7" },
   { loc: "/word/listen", changefreq: "monthly", priority: "0.7" },
