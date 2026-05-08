@@ -23,10 +23,12 @@ const description =
 
 <Layout title={title} description={description}>
   <section class="hero">
-    <h1>Unscramble words.</h1>
-    <p class="lede" id="empty-lede">
-      Type your letters. See every word you can make — with definitions.
-    </p>
+    <div class="hero-copy">
+      <h1>🎯 Unscramble. Learn. <span class="gradient-text">Level up.</span></h1>
+      <p class="lede" id="empty-lede">
+        Type your letters and discover every word hiding inside — complete with definitions, difficulty badges, and syllable breakdowns.
+      </p>
+    </div>
 
     <form class="search" action="/" method="get" autocomplete="off">
       <input
@@ -39,9 +41,9 @@ const description =
         autofocus
         aria-label="Letters to unscramble"
       />
-      <button type="submit" aria-label="Unscramble">→</button>
+      <button type="submit" aria-label="Unscramble">✨ Go</button>
     </form>
-    <p class="hint" id="search-status" data-status="info">2–15 letters</p>
+    <p class="hint" id="search-status" data-status="info">Enter 2–15 letters to get started</p>
   </section>
 
   <div id="results" aria-live="polite"></div>
@@ -50,7 +52,7 @@ const description =
 
   <div id="empty-state">
     <section class="wotd">
-      <p class="section-label">Word of the day</p>
+      <p class="section-label">⭐ Word of the day</p>
       <a class="wotd-card" href={`/word/${wotd.word}`}>
         <h2>{wotd.word.toUpperCase()}</h2>
         <span class={`badge cefr cefr-${wotdDifficulty.level.toLowerCase()}`}>
@@ -62,7 +64,7 @@ const description =
     </section>
 
     <section class="examples">
-      <p class="hint">Or unscramble one of these:</p>
+      <p class="section-label">🚀 Try one of these</p>
       <div class="example-pills">
         <a href="/?letters=eating">EATING</a>
         <a href="/?letters=listen">LISTEN</a>
@@ -71,13 +73,25 @@ const description =
       </div>
     </section>
 
+    <section class="cefr-guide">
+      <p class="section-label">📊 Difficulty levels</p>
+      <div class="cefr-pills">
+        <span class="badge cefr cefr-a1">A1 Beginner</span>
+        <span class="badge cefr cefr-a2">A2 Elementary</span>
+        <span class="badge cefr cefr-b1">B1 Intermediate</span>
+        <span class="badge cefr cefr-b2">B2 Upper-Int</span>
+        <span class="badge cefr cefr-c1">C1 Advanced</span>
+        <span class="badge cefr cefr-c2">C2 Mastery</span>
+      </div>
+    </section>
+
     <section class="coming-soon">
-      <p class="section-label">Coming soon</p>
+      <p class="section-label">🔭 Coming soon</p>
       <ul class="soon-list">
-        <li>✨ Anagram finder — find every rearrangement of a single word</li>
-        <li>📚 Vocabulary builder — daily words for ESL learners</li>
-        <li>🎯 Crossword helper — fill in patterns like C_T or _MAGIN_</li>
-        <li>📖 Teaching guides — ready-to-print word puzzles for the classroom</li>
+        <li><span class="soon-icon">✨</span> Anagram finder — find every rearrangement of a single word</li>
+        <li><span class="soon-icon">📚</span> Vocabulary builder — daily words for ESL learners</li>
+        <li><span class="soon-icon">🎯</span> Crossword helper — fill in patterns like C_T or _MAGIN_</li>
+        <li><span class="soon-icon">📖</span> Teaching guides — ready-to-print word puzzles for the classroom</li>
       </ul>
     </section>
   </div>
@@ -88,76 +102,103 @@ const description =
 </Layout>
 
 <style>
-  .hero { margin-bottom: 28px; }
-  h1 { font-size: 28px; margin-bottom: 8px; }
+  /* ── Hero ── */
+  .hero {
+    background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+    border: 2px solid var(--border);
+    border-radius: 24px;
+    padding: 36px 32px 28px;
+    margin-bottom: 32px;
+    box-shadow: var(--shadow);
+  }
+  .hero-copy { margin-bottom: 20px; }
+  h1 {
+    font-size: 32px;
+    margin-bottom: 10px;
+    font-weight: 900;
+    line-height: 1.2;
+  }
+  .gradient-text {
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
   .lede {
     color: var(--text-muted);
     font-size: 16px;
-    margin: 0 0 20px;
-    max-width: 50ch;
+    margin: 0;
+    max-width: 52ch;
+    line-height: 1.6;
   }
 
   form.search {
     display: flex;
     gap: 0;
-    margin: 12px 0 6px;
-    max-width: 480px;
-    border: 1.5px solid var(--border);
-    border-radius: 12px;
+    margin: 0 0 10px;
+    max-width: 500px;
+    border: 2.5px solid var(--purple);
+    border-radius: 16px;
     background: var(--surface);
     overflow: hidden;
     transition: border-color 0.15s, box-shadow 0.15s;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.15);
   }
   form.search:focus-within {
-    border-color: var(--accent);
-    box-shadow: 0 0 0 4px var(--accent-soft);
+    border-color: var(--pink);
+    box-shadow: 0 0 0 4px rgba(236, 72, 153, 0.15);
   }
   form.search input {
     flex: 1;
-    font-size: 18px;
-    padding: 14px 16px;
+    font-size: 20px;
+    padding: 14px 18px;
     border: none;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
+    letter-spacing: 0.08em;
     font-family: inherit;
+    font-weight: 700;
     background: transparent;
     color: var(--text);
     min-width: 0;
   }
   form.search input:focus { outline: none; }
+  form.search input::placeholder { text-transform: none; font-weight: 400; letter-spacing: 0; color: #b0aac8; }
   form.search button {
-    background: var(--accent);
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
     color: white;
     border: none;
-    width: 56px;
+    padding: 0 22px;
     flex-shrink: 0;
-    font-size: 22px;
-    font-weight: 600;
+    font-size: 16px;
+    font-weight: 800;
     cursor: pointer;
     font-family: inherit;
-    transition: background 0.15s;
-    line-height: 1;
+    transition: opacity 0.15s;
+    letter-spacing: 0.02em;
+    white-space: nowrap;
   }
-  form.search button:hover { background: #1f57d4; }
+  form.search button:hover { opacity: 0.9; }
   .hint {
     color: var(--text-muted);
     font-size: 13px;
-    margin: 4px 0 0;
+    margin: 0;
+    font-weight: 600;
   }
-  .hint[data-status="error"] { color: var(--bad, #c0392b); }
+  .hint[data-status="error"] { color: #dc2626; }
 
-  /* Results — styles match what the client script renders. */
+  /* ── Results (client-rendered) ── */
   :global(.summary) {
     color: var(--text-muted);
     font-size: 14px;
     margin: 20px 0 12px;
-    border-bottom: 1px solid var(--border);
+    border-bottom: 2px solid var(--border);
     padding-bottom: 10px;
+    font-weight: 600;
   }
   :global(.summary strong) { color: var(--text); font-size: 15px; }
-  :global(.anagram-tag) { color: var(--good); font-weight: 500; }
+  :global(.anagram-tag) { color: var(--green); font-weight: 700; }
 
-  :global(details.length-group) { margin: 0; border-bottom: 1px solid var(--border); }
+  :global(details.length-group) { margin: 0; border-bottom: 2px solid var(--border); }
   :global(details.length-group summary) {
     list-style: none;
     cursor: pointer;
@@ -170,17 +211,19 @@ const description =
   :global(details.length-group summary::-webkit-details-marker) { display: none; }
   :global(details.length-group summary::before) {
     content: "›";
-    color: var(--text-muted);
+    color: var(--purple);
     margin-right: 8px;
     transition: transform 0.15s;
     display: inline-block;
+    font-weight: 700;
   }
   :global(details.length-group[open] summary::before) { transform: rotate(90deg); }
-  :global(details.length-group .len-label) { flex: 1; font-weight: 600; font-size: 15px; }
+  :global(details.length-group .len-label) { flex: 1; font-weight: 700; font-size: 15px; }
   :global(details.length-group .count) {
-    color: var(--text-muted);
+    color: var(--purple);
     font-size: 13px;
-    background: var(--bg);
+    font-weight: 700;
+    background: var(--purple-light);
     padding: 2px 10px;
     border-radius: 999px;
   }
@@ -195,125 +238,159 @@ const description =
   }
   :global(ul.word-grid li a) {
     display: block;
-    padding: 8px 12px;
-    background: var(--bg);
-    border-radius: 6px;
-    color: var(--text);
-    font-weight: 500;
+    padding: 9px 12px;
+    background: var(--purple-light);
+    border-radius: 10px;
+    color: var(--purple);
+    font-weight: 700;
     font-size: 14px;
     text-align: center;
-    border: 1px solid transparent;
-    transition: all 0.1s;
+    border: 1.5px solid transparent;
+    transition: all 0.12s;
     text-decoration: none;
   }
   :global(ul.word-grid li a:hover) {
-    background: var(--accent-soft);
-    color: var(--accent);
+    background: var(--purple);
+    color: white;
     text-decoration: none;
+    transform: translateY(-1px);
+    box-shadow: 0 3px 10px rgba(124, 58, 237, 0.25);
   }
   :global(ul.word-grid li a.is-anagram) {
-    background: #effaf3;
-    color: var(--good);
-    font-weight: 600;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 800;
   }
-  :global(ul.word-grid li a.is-anagram:hover) { background: #d6f1de; }
-  /* Non-linked tiles for words that don't have their own page yet. */
+  :global(ul.word-grid li a.is-anagram:hover) {
+    background: #10b981;
+    color: white;
+  }
   :global(ul.word-grid li .word-tile) {
     display: block;
-    padding: 8px 12px;
-    background: var(--bg);
-    border-radius: 6px;
-    color: var(--text);
-    font-weight: 500;
+    padding: 9px 12px;
+    background: var(--purple-light);
+    border-radius: 10px;
+    color: var(--purple);
+    font-weight: 700;
     font-size: 14px;
     text-align: center;
     cursor: default;
   }
   :global(ul.word-grid li .word-tile.is-anagram) {
-    background: #effaf3;
-    color: var(--good);
-    font-weight: 600;
+    background: #d1fae5;
+    color: #065f46;
+    font-weight: 800;
   }
 
-  :global(.empty) { color: var(--text-muted); margin: 24px 0; }
+  :global(.empty) { color: var(--text-muted); margin: 24px 0; font-weight: 600; }
 
-  /* Word of the day */
-  .wotd { margin: 28px 0 24px; }
+  /* ── Section label ── */
   .section-label {
-    font-size: 11px;
+    font-size: 12px;
     text-transform: uppercase;
     letter-spacing: 0.08em;
-    color: var(--text-muted);
-    font-weight: 600;
-    margin: 0 0 8px;
+    color: var(--purple);
+    font-weight: 800;
+    margin: 0 0 10px;
   }
+
+  /* ── Word of the day ── */
+  .wotd { margin: 0 0 24px; }
   .wotd-card {
     display: block;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 20px;
+    background: linear-gradient(135deg, #faf5ff 0%, #fdf2f8 100%);
+    border: 2px solid var(--border);
+    border-radius: 16px;
+    padding: 20px 22px;
     color: var(--text);
     box-shadow: var(--shadow);
     transition: all 0.15s;
   }
   .wotd-card:hover {
     text-decoration: none;
-    border-color: var(--accent);
-    transform: translateY(-1px);
-    box-shadow: 0 4px 14px rgba(46, 109, 240, 0.12);
+    border-color: var(--purple);
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(124, 58, 237, 0.18);
   }
   .wotd-card h2 {
-    margin: 0 0 8px;
-    font-size: 28px;
-    letter-spacing: 0.04em;
-    color: var(--accent);
+    margin: 0 0 10px;
+    font-size: 32px;
+    letter-spacing: 0.06em;
+    font-weight: 900;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
   }
-  .wotd-card .badge {
-    display: inline-block;
-    font-size: 11px;
-    padding: 3px 8px;
-    border-radius: 999px;
-    font-weight: 600;
-  }
-  .wotd-card .badge.cefr-a1, .wotd-card .badge.cefr-a2 { background: #e9f8ee; color: #1c7a3f; }
-  .wotd-card .badge.cefr-b1, .wotd-card .badge.cefr-b2 { background: #fff5e0; color: #92611a; }
-  .wotd-card .badge.cefr-c1 { background: #fdebec; color: #a4262c; }
-  .wotd-card .badge.cefr-c2 { background: #f3eafd; color: #5c2db2; }
   .wotd-def {
     color: var(--text-muted);
-    margin: 10px 0 6px;
+    margin: 10px 0 8px;
     font-size: 15px;
-    line-height: 1.5;
+    line-height: 1.55;
   }
-  .wotd-cta { color: var(--accent); font-size: 13px; font-weight: 500; }
+  .wotd-cta {
+    color: var(--purple);
+    font-size: 13px;
+    font-weight: 700;
+    display: inline-block;
+    margin-top: 4px;
+  }
 
-  .examples { margin-top: 20px; }
+  /* ── Try these ── */
+  .examples { margin-bottom: 24px; }
   .example-pills { display: flex; flex-wrap: wrap; gap: 8px; }
   .example-pills a {
-    padding: 6px 14px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    padding: 8px 16px;
+    background: white;
+    border: 2px solid var(--border);
+    color: var(--purple);
     border-radius: 999px;
-    font-weight: 500;
-    font-size: 14px;
+    font-weight: 800;
+    font-size: 13px;
+    letter-spacing: 0.05em;
+    transition: all 0.12s;
   }
-  .example-pills a:hover { text-decoration: none; background: #d8e6ff; }
+  .example-pills a:hover {
+    text-decoration: none;
+    background: var(--purple);
+    color: white;
+    border-color: var(--purple);
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(124, 58, 237, 0.25);
+  }
 
-  .coming-soon { margin-top: 32px; }
+  /* ── CEFR guide ── */
+  .cefr-guide { margin-bottom: 24px; }
+  .cefr-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+  .cefr-pills .badge {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    font-weight: 700;
+  }
+
+  /* ── Coming soon ── */
+  .coming-soon { margin-bottom: 12px; }
   .soon-list {
     list-style: none;
     padding: 0;
     margin: 0;
     display: grid;
-    gap: 6px;
+    gap: 8px;
   }
   .soon-list li {
-    padding: 10px 14px;
+    padding: 12px 16px;
     background: var(--surface);
-    border: 1px solid var(--border);
-    border-radius: 8px;
+    border: 2px solid var(--border);
+    border-radius: 12px;
     color: var(--text-muted);
     font-size: 14px;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    transition: border-color 0.12s;
   }
+  .soon-list li:hover { border-color: var(--purple); }
+  .soon-icon { font-size: 18px; flex-shrink: 0; }
 </style>

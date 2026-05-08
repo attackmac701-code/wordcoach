@@ -48,7 +48,7 @@ const structuredData = {
 
 <Layout title={title} description={description}>
   <nav class="breadcrumbs">
-    <a href="/">Home</a> <span>›</span> <span>{word.toUpperCase()}</span>
+    <a href="/">🏠 Home</a> <span>›</span> <span>{word.toUpperCase()}</span>
   </nav>
 
   <section class="word-hero">
@@ -66,9 +66,9 @@ const structuredData = {
       <span class={`badge cefr cefr-${difficulty.level.toLowerCase()}`} title={difficulty.caption}>
         {difficulty.level} · {difficulty.label}
       </span>
-      <span class="badge length">{word.length} letters</span>
-      <span class="badge score">Scrabble {score}</span>
-      {valid && <span class="badge valid">✓ valid word</span>}
+      <span class="badge length">📏 {word.length} letters</span>
+      <span class="badge score">🎲 Scrabble {score}</span>
+      {valid && <span class="badge valid">✅ valid word</span>}
     </div>
     <p class="difficulty-caption">{difficulty.caption}</p>
   </section>
@@ -98,15 +98,15 @@ const structuredData = {
           </ol>
           {sense.examples.length > 0 && (
             <div class="examples">
-              <h4>Examples</h4>
+              <h4>💬 Examples</h4>
               <ul>
-                {sense.examples.map((ex) => <li>“{ex}”</li>)}
+                {sense.examples.map((ex) => <li>"{ex}"</li>)}
               </ul>
             </div>
           )}
           {sense.synonyms && sense.synonyms.length > 0 && (
             <div class="synonyms">
-              <h4>Similar words</h4>
+              <h4>🔗 Similar words</h4>
               <div class="syn-pills">
                 {sense.synonyms.map((syn) => (
                   <a href={`/word/${syn}`} class="syn-pill">{syn}</a>
@@ -132,113 +132,157 @@ const structuredData = {
   .breadcrumbs {
     color: var(--text-muted);
     font-size: 13px;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
+    font-weight: 600;
   }
-  .breadcrumbs a { color: var(--text-muted); }
-  .breadcrumbs span { margin: 0 6px; }
+  .breadcrumbs a { color: var(--purple); }
+  .breadcrumbs span { margin: 0 6px; color: var(--text-muted); }
 
-  .word-hero { margin-bottom: 24px; }
+  /* ── Word hero ── */
+  .word-hero {
+    background: linear-gradient(135deg, #ede9fe 0%, #fce7f3 100%);
+    border: 2px solid var(--border);
+    border-radius: 20px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+    box-shadow: var(--shadow);
+  }
   .word-hero h1 {
-    font-size: 48px;
-    letter-spacing: 0.02em;
-    margin: 8px 0 4px;
+    font-size: 52px;
+    letter-spacing: 0.04em;
+    margin: 0 0 8px;
+    font-weight: 900;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    line-height: 1.1;
   }
-  .phonetic {
-    color: var(--text-muted);
-    font-size: 18px;
-    font-style: italic;
-    margin: 0 0 12px;
-  }
-  .badges { display: flex; flex-wrap: wrap; gap: 8px; }
-  .badge {
-    font-size: 12px;
-    padding: 4px 10px;
-    border-radius: 999px;
-    background: var(--surface);
-    border: 1px solid var(--border);
-    color: var(--text-muted);
-    font-weight: 500;
-  }
-  .badge.cefr { font-weight: 600; }
-  .badge.cefr-a1 { background: #e9f8ee; color: #1c7a3f; border-color: #cce9d6; }
-  .badge.cefr-a2 { background: #e9f8ee; color: #1c7a3f; border-color: #cce9d6; }
-  .badge.cefr-b1 { background: #fff5e0; color: #92611a; border-color: #f1deb3; }
-  .badge.cefr-b2 { background: #fff5e0; color: #92611a; border-color: #f1deb3; }
-  .badge.cefr-c1 { background: #fdebec; color: #a4262c; border-color: #f4ccd0; }
-  .badge.cefr-c2 { background: #f3eafd; color: #5c2db2; border-color: #d9c7ee; }
-  .badge.valid { background: var(--accent-soft); color: var(--accent); border-color: #cee0ff; }
 
   .syllable-line {
-    margin: 4px 0 8px;
-    font-size: 22px;
+    margin: 0 0 14px;
+    font-size: 20px;
     color: var(--text);
     letter-spacing: 0.04em;
     display: flex;
     align-items: center;
     flex-wrap: wrap;
-    gap: 2px;
+    gap: 3px;
+    font-weight: 700;
   }
   .syl {
-    background: var(--accent-soft);
-    color: var(--accent);
-    padding: 2px 8px;
-    border-radius: 6px;
-    font-weight: 600;
+    background: white;
+    color: var(--purple);
+    padding: 3px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    border: 1.5px solid var(--border);
   }
   .syl-sep { color: var(--text-muted); font-weight: 300; padding: 0 2px; }
   .syl-count {
     margin-left: 8px;
     color: var(--text-muted);
     font-size: 13px;
-    font-weight: 400;
+    font-weight: 600;
   }
+
+  .badges { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+  .badge {
+    font-size: 12px;
+    padding: 5px 12px;
+    border-radius: 999px;
+    background: white;
+    border: 1.5px solid var(--border);
+    color: var(--text-muted);
+    font-weight: 700;
+  }
+  /* CEFR badge colours are in global Layout styles */
+  .badge.length { background: #e0f2fe; color: #0369a1; border-color: #bae6fd; }
+  .badge.score  { background: #fef3c7; color: #92400e; border-color: #fde68a; }
+  .badge.valid  { background: #d1fae5; color: #065f46; border-color: #a7f3d0; }
+
   .difficulty-caption {
     color: var(--text-muted);
     font-size: 14px;
-    margin: 10px 0 0;
+    margin: 4px 0 0;
     font-style: italic;
     max-width: 60ch;
+    font-weight: 600;
   }
 
-  .senses { display: flex; flex-direction: column; gap: 12px; }
-  .sense header { margin-bottom: 8px; }
+  /* ── Sense cards ── */
+  .senses { display: flex; flex-direction: column; gap: 14px; }
+  .sense.card {
+    border-left: 4px solid var(--purple);
+  }
+  .sense header { margin-bottom: 10px; }
   .part-of-speech {
     display: inline-block;
-    font-size: 12px;
-    font-weight: 600;
+    font-size: 11px;
+    font-weight: 800;
     text-transform: uppercase;
-    letter-spacing: 0.06em;
-    color: var(--accent);
+    letter-spacing: 0.08em;
+    color: white;
+    background: linear-gradient(135deg, #7c3aed, #ec4899);
+    padding: 3px 10px;
+    border-radius: 999px;
   }
-  .definitions { margin: 0; padding-left: 20px; }
-  .definitions li { margin: 6px 0; }
+  .definitions {
+    margin: 0;
+    padding-left: 22px;
+    color: var(--text);
+  }
+  .definitions li {
+    margin: 8px 0;
+    font-size: 15px;
+    line-height: 1.6;
+  }
   .examples,
   .synonyms {
-    margin-top: 12px;
-    padding-top: 12px;
-    border-top: 1px solid var(--border);
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px solid var(--border);
   }
   .examples h4,
   .synonyms h4 {
-    margin: 0 0 6px;
+    margin: 0 0 8px;
     font-size: 12px;
+    font-weight: 800;
     text-transform: uppercase;
     letter-spacing: 0.06em;
-    color: var(--text-muted);
+    color: var(--purple);
   }
   .examples ul { margin: 0; padding-left: 20px; color: var(--text-muted); }
-  .examples li { margin: 4px 0; font-style: italic; }
+  .examples li { margin: 6px 0; font-style: italic; font-size: 14px; }
   .syn-pills { display: flex; flex-wrap: wrap; gap: 6px; }
   .syn-pill {
-    padding: 3px 10px;
-    background: var(--accent-soft);
-    color: var(--accent);
+    padding: 4px 12px;
+    background: var(--purple-light);
+    color: var(--purple);
     border-radius: 999px;
     font-size: 13px;
+    font-weight: 700;
     text-decoration: none;
+    transition: all 0.12s;
   }
-  .syn-pill:hover { text-decoration: none; background: #d8e6ff; }
+  .syn-pill:hover {
+    text-decoration: none;
+    background: var(--purple);
+    color: white;
+  }
 
-  .actions { margin-top: 16px; text-align: center; }
+  .actions {
+    margin-top: 16px;
+    text-align: center;
+    background: var(--purple-light);
+    border-color: var(--purple);
+  }
+  .actions a {
+    color: var(--purple);
+    font-weight: 800;
+    font-size: 15px;
+  }
+  .actions a:hover { text-decoration: underline; }
+
   .not-found p { margin: 8px 0; color: var(--text-muted); }
 </style>

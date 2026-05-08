@@ -31,6 +31,9 @@ const canonical = canonicalProp ?? new URL(Astro.url.pathname, "https://wordcoac
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
     <title>{title}</title>
     <!-- Google tag (gtag.js) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-Y5DVX7XSC6"></script>
@@ -68,59 +71,87 @@ const canonical = canonicalProp ?? new URL(Astro.url.pathname, "https://wordcoac
 
     <style is:global>
       :root {
-        --bg: #faf9f6;
+        --bg: #f5f3ff;
         --surface: #ffffff;
-        --border: #e5e1d8;
-        --text: #1f2330;
-        --text-muted: #6b7180;
-        --accent: #2e6df0;
-        --accent-soft: #eaf1ff;
-        --good: #2ea562;
-        --warn: #d97a1f;
-        --shadow: 0 1px 2px rgba(15, 22, 40, 0.04), 0 4px 12px rgba(15, 22, 40, 0.05);
+        --border: #e5e0ff;
+        --text: #1e1b4b;
+        --text-muted: #6b7280;
+        --purple: #7c3aed;
+        --purple-light: #ede9fe;
+        --pink: #ec4899;
+        --teal: #0ea5e9;
+        --yellow: #f59e0b;
+        --green: #10b981;
+        --shadow: 0 4px 16px rgba(124, 58, 237, 0.1);
+        /* legacy aliases so old references still compile */
+        --accent: #7c3aed;
+        --accent-soft: #ede9fe;
+        --good: #10b981;
+        --warn: #f59e0b;
       }
       * { box-sizing: border-box; }
       html, body { margin: 0; padding: 0; }
       body {
-        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Inter", system-ui, sans-serif;
+        font-family: "Nunito", -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
         background: var(--bg);
         color: var(--text);
         line-height: 1.55;
         min-height: 100vh;
         display: flex;
         flex-direction: column;
+        font-size: 16px;
       }
-      a { color: var(--accent); text-decoration: none; }
+      a { color: var(--purple); text-decoration: none; }
       a:hover { text-decoration: underline; }
+
+      /* ── Header ── */
       header {
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding: 16px 24px;
-        border-bottom: 1px solid var(--border);
-        background: var(--surface);
+        padding: 14px 24px;
+        background: linear-gradient(135deg, #7c3aed, #ec4899);
+        box-shadow: 0 2px 12px rgba(124, 58, 237, 0.25);
       }
-      header .logo { display: flex; align-items: center; gap: 10px; color: var(--text); }
+      header .logo { display: flex; align-items: center; gap: 10px; color: white; }
       header .logo:hover { text-decoration: none; }
       header .logo-mark {
-        width: 32px; height: 32px;
-        background: var(--accent); color: white;
-        border-radius: 8px;
+        width: 36px; height: 36px;
+        background: rgba(255,255,255,0.2);
+        border: 2px solid rgba(255,255,255,0.5);
+        color: white;
+        border-radius: 10px;
         display: inline-flex; align-items: center; justify-content: center;
-        font-weight: 700; font-size: 14px;
+        font-weight: 900; font-size: 14px;
+        letter-spacing: -0.5px;
       }
-      header .logo-text { font-weight: 600; font-size: 18px; }
-      header nav { display: flex; gap: 18px; }
-      header nav a { color: var(--text-muted); font-size: 14px; }
-      header nav a:hover { color: var(--accent); }
+      header .logo-text { font-weight: 800; font-size: 20px; color: white; }
+      header nav { display: flex; gap: 6px; }
+      header nav a {
+        color: rgba(255,255,255,0.85);
+        font-size: 14px;
+        font-weight: 600;
+        padding: 6px 12px;
+        border-radius: 20px;
+        transition: background 0.15s, color 0.15s;
+      }
+      header nav a:hover {
+        color: white;
+        background: rgba(255,255,255,0.2);
+        text-decoration: none;
+      }
+
       main { flex: 1; max-width: 820px; margin: 0 auto; padding: 32px 24px 48px; width: 100%; }
+
+      /* ── Footer ── */
       footer {
         text-align: center;
         padding: 24px;
-        color: var(--text-muted);
+        color: var(--purple);
         font-size: 13px;
-        border-top: 1px solid var(--border);
-        background: var(--surface);
+        font-weight: 600;
+        background: var(--purple-light);
+        border-top: 2px solid var(--border);
       }
       footer .footer-links {
         display: flex;
@@ -128,19 +159,30 @@ const canonical = canonicalProp ?? new URL(Astro.url.pathname, "https://wordcoac
         gap: 18px;
         margin-bottom: 8px;
       }
-      footer .footer-links a { color: var(--text-muted); }
-      footer .footer-links a:hover { color: var(--accent); }
-      footer p { margin: 0; }
+      footer .footer-links a { color: var(--purple); opacity: 0.75; }
+      footer .footer-links a:hover { opacity: 1; text-decoration: none; }
+      footer p { margin: 0; opacity: 0.65; }
+
       h1, h2, h3 { line-height: 1.25; }
-      h1 { font-size: 32px; margin: 0 0 12px; }
-      h2 { font-size: 22px; margin: 24px 0 10px; }
+      h1 { font-size: 32px; margin: 0 0 12px; font-weight: 800; }
+      h2 { font-size: 22px; margin: 24px 0 10px; font-weight: 700; }
+
       .card {
         background: var(--surface);
-        border: 1px solid var(--border);
-        border-radius: 12px;
+        border: 2px solid var(--border);
+        border-radius: 16px;
         padding: 20px;
         box-shadow: var(--shadow);
       }
+
+      /* ── CEFR badge colours ── */
+      .badge.cefr { font-weight: 700; border: none; }
+      .badge.cefr-a1 { background: #d1fae5; color: #065f46; }
+      .badge.cefr-a2 { background: #a7f3d0; color: #047857; }
+      .badge.cefr-b1 { background: #e0f2fe; color: #0369a1; }
+      .badge.cefr-b2 { background: #ede9fe; color: #5b21b6; }
+      .badge.cefr-c1 { background: #fce7f3; color: #9d174d; }
+      .badge.cefr-c2 { background: #fee2e2; color: #991b1b; }
     </style>
   </body>
 </html>
